@@ -1,4 +1,4 @@
-// K = LOAD / SAVE — nicht RAM
+// K = LOAD / SAVE — nicht RAM, weil RAM flüchtig lacht
 // § = Form von K
 // U = Ursprung
 
