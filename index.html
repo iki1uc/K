@@ -1,0 +1,100 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v14 — STURM · HOME 40 + 13 SCHRITTE + 9 FIGUREN + 756</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#07090f;color:#e9edf7;font:15px/1.5 system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:20px;gap:14px}
+h1{color:#ffd866;font-size:1.2rem;margin:0;letter-spacing:.05em}
+.bar{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-variant-numeric:tabular-nums}.bar b{color:#81e8ff}
+#board{display:grid;grid-template-columns:repeat(9,44px);grid-template-rows:repeat(9,44px);gap:2px;background:#111522;padding:6px;border-radius:10px;border:1px solid #34394b}
+.c{display:flex;align-items:center;justify-content:center;background:#0b0e17;border:1px solid #1c2233;border-radius:4px;font-size:22px;cursor:pointer;transition:background .12s,border-color .12s;user-select:none;position:relative}
+.c:hover{background:#151a2a}.home{border:2px solid #ffd866;background:#1a1608}.tower{color:#50e69a}.player{color:#81e8ff;text-shadow:0 0 10px #81e8ff}.flash{background:#3a0f14 !important;border-color:#ff5c5c !important}
+#msg{min-height:1.6em;font-weight:600;text-align:center}.win{color:#50e69a}.lose{color:#ff5c5c}
+button{background:#202638;color:#e9edf7;border:1px solid #34394b;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}button:hover{border-color:#ffd866}
+.hint{color:#a2abc0;font-size:13px;text-align:center;max-width:560px}
+.box{width:100%;max-width:760px;border:1px solid #34394b;border-radius:12px;background:#0d1220;padding:14px}
+.box h2{font-size:1.05rem;margin:0 0 8px;color:#ffd866}.m{color:#a2abc0}.mono{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#000;color:#9EE7FF;padding:12px;border-radius:10px;max-height:300px;overflow:auto}
+input{padding:9px;background:#0b0e17;color:#fff;border:1px solid #34394b;border-radius:8px;width:90px;font:inherit}
+label{display:inline-block;margin:4px 10px 4px 0;font-size:.9rem;color:#a2abc0}
+.schritt{border:1px solid #34394b;border-radius:10px;padding:6px;margin:3px;display:inline-block;min-width:110px;font-size:12px}
+.schritt.an{background:#ffd866;color:#111;font-weight:800}
+.axiom{border:1px solid #34394b;border-radius:10px;padding:6px;margin:3px;display:inline-block;font-size:12px}
+.axiom.an{background:#50e69a;color:#111;font-weight:800}
+.fig{border:1px solid #34394b;border-radius:10px;padding:6px;margin:3px;display:inline-block;font-size:12px}
+</style></head><body>
+<h1>⛈ STURM · HOME 40 — v14</h1>
+<div class="bar"><span>Türme: <b id="tw">3</b></span><span>Nächster Sturm: <b id="cd">8.0</b>s</span><span>Züge: <b id="mv">0</b></span><span>Epoch: <b id="ep">0</b></span><span>Wings: <b id="wg">0 / 50</b></span></div>
+<div id="board"></div>
+<div id="msg">Setze Türme, dann lauf zur goldenen Mitte.</div>
+<button id="reset" type="button">Neu starten</button>
+<p class="hint">WASD / Pfeile = bewegen · Klick aufs Brett = Turm setzen (max. 3) · alle 8 s zerstört der Sturm einen Turm. Erreiche HOME mit ≥ 1 stehendem Turm.<br>HOME = 40 = Position (5,5,1) = Reihe 5, Spalte 5 = Index 4,4 · START = 1 = unten links · 756 = 729 + 27 Threshold · 729 = Kette · 27 = Regel · PEAP admin 0, keine System-Calls</p>
+
+<div class="box"><h2>13 SCHRITTE — 4 AXIOME — 4 SEKUNDEN — deine exakten Namen</h2>
+<div id="phasen"></div><div id="kette"></div>
+<p><button id="btnStart" type="button">START — 13 Schritte laufen</button> <button id="btnSchritt" type="button">1 SCHRITT — manuell</button> <button id="btnHalt" type="button">HALT — freeze</button> <button id="btnWeiter" type="button">WEITER</button> <button id="btnResetK" type="button">RESET Kette</button></p>
+<pre id="ketteOut">Noch kein Schritt. Epoch 0, Schritt 0, Axiom 1.</pre></div>
+
+<div class="box"><h2>9 FIGUREN — aus deinem Dump, fest</h2>
+<div id="figuren"></div>
+<p class="m">KÖNIG = ♚ = Spieler auf HOME 40, darf nicht fallen. TURM = ♜ = deine 3 Türme im STURM-Brett. DAME führt, aber HALT bei 40. ALCHEMIE wandelt um, ALT bleibt ZEUGE. WIR = KOOP SEIN.</p></div>
+
+<div class="box"><h2>runLauf() — PC / PQ / PX → B → PPC → LETZTER = 3 → wings++ → ZEUGE</h2>
+<p class="m">PC 62 AUS / 88 AN · PQ 58 AUS / 84 AN · PX 44 AUS / 91 AN · B = (der+die+das)/3 · PPC = (PC+PQ+PX)/3, GUT nur wenn alle &gt; 68</p>
+<label>PC <input id="inPC" value="88" type="number"></label><label>PQ <input id="inPQ" value="84" type="number"></label><label>PX <input id="inPX" value="91" type="number"></label>
+<label>der <input id="inDer" value="88" type="number"></label><label>die <input id="inDie" value="84" type="number"></label><label>das <input id="inDas" value="91" type="number"></label>
+<p><button id="btnLauf" type="button">runLauf() — 1 LAUF</button> <button id="btnWings" type="button">WINGS +1 — MASTER 3</button></p>
+<pre id="laufOut">Noch kein Lauf. Wings: 0 / 50. LETZTER: —. ZEUGE: leer.</pre></div>
+
+<div class="box"><h2>MK1 + COCOON + Q.D.F. + MUSIK — kurz, aus v12/v11</h2>
+<p><button id="btnMk1" type="button">MK1: BOOT → COCOON → VE.LI</button> <button id="btnCocoon" type="button">COCOON IN / NI</button> <button id="btnQdf" type="button">Q.D.F. (40,41)</button> <button id="btnMusik" type="button">27 NOTEN ZÄHLEN</button></p>
+<pre id="v12Out">Noch kein Schritt.
+MUSIK: 729 Schläge → 81 Takte → 9 Abschnitte → 3 Sätze → 1 Lied — Zählkette, kein Bit-Umbau.
+H.B.T. = Raum, sonst fehlt Tiefe.</pre></div>
+
+<div class="box"><h2>EXPORT</h2><button id="btnExport" type="button">EXPORT — TEXT KOPIEREN / DATEI</button><p id="exportOut"></p></div>
+<script>
+"use strict";
+var el=function(id){return document.getElementById(id);};
+// --- STURM — dein Code, 1:1, nur + ZEUGE + Epoch-Anzeige ---
+var HOME=40,START=1,STORM_MS=8000;
+var board=el("board"),msg=el("msg");
+var player,towers,moves,timer,deadline,over,raf;
+var zeuge=[];
+function init(){player=START;towers=new Set();moves=0;over=false;clearInterval(timer);cancelAnimationFrame(raf);deadline=performance.now()+STORM_MS;render();msg.textContent="Setze Türme, dann lauf zur goldenen Mitte.";msg.className="";timer=setInterval(storm,STORM_MS);tick();}
+function idxToRC(n){return {r:Math.floor((n-1)/9),c:(n-1)%9};}
+function render(){board.innerHTML="";for(var n=1;n<=81;n++){var d=document.createElement("div");d.className="c";if(n===HOME)d.classList.add("home");if(towers.has(n)){d.textContent="♜";d.classList.add("tower");}if(n===player){d.textContent="♚";d.classList.add("player");}(function(nn){d.onclick=function(){placeTower(nn);};})(n);board.appendChild(d);}el("tw").textContent=towers.size;el("mv").textContent=moves;}
+function placeTower(n){if(over)return;if(n===player||n===HOME)return;if(towers.has(n)){towers.delete(n);render();return;}if(towers.size>=3){msg.textContent="Nur 3 Türme. Klick einen stehenden Turm zum Entfernen.";return;}towers.add(n);render();}
+function move(dr,dc){if(over)return;var rc=idxToRC(player);var nr=rc.r+dr,nc=rc.c+dc;if(nr<0||nr>8||nc<0||nc>8)return;var target=nr*9+nc+1;if(towers.has(target)){msg.textContent="Turm im Weg.";return;}player=target;moves++;render();if(player===HOME)win();}
+function storm(){if(over)return;if(towers.size===0){lose();return;}var arr=Array.from(towers);var hit=arr[Math.floor(Math.random()*arr.length)];towers.delete(hit);render();flash(hit);msg.textContent="⛈ Sturm zerstört Turm "+hit+".";zeuge.push("STURM zerstört Turm "+hit+" · "+new Date().toISOString());if(towers.size===0)lose();else{deadline=performance.now()+STORM_MS;}}
+function flash(n){var cell=board.children[n-1];if(!cell)return;cell.classList.add("flash");setTimeout(function(){cell.classList.remove("flash");},400);}
+function tick(){if(over)return;var left=Math.max(0,(deadline-performance.now())/1000);el("cd").textContent=left.toFixed(1);raf=requestAnimationFrame(tick);}
+function win(){over=true;clearInterval(timer);cancelAnimationFrame(raf);msg.textContent="🏆 GEWONNEN — HOME 40 erreicht mit "+towers.size+" stehendem Turm. Züge: "+moves;msg.className="win";zeuge.push("WIN HOME 40 · Türme="+towers.size+" · Züge="+moves);}
+function lose(){over=true;clearInterval(timer);cancelAnimationFrame(raf);msg.textContent="💀 VERLOREN — alle Türme gefallen, bevor du HOME erreicht hast. Züge: "+moves;msg.className="lose";zeuge.push("LOSE · alle Türme gefallen · Züge="+moves);}
+document.addEventListener("keydown",function(e){var k=e.key.toLowerCase();if(k==="w"||k==="arrowup"){e.preventDefault();move(-1,0);}if(k==="s"||k==="arrowdown"){e.preventDefault();move(1,0);}if(k==="a"||k==="arrowleft"){e.preventDefault();move(0,-1);}if(k==="d"||k==="arrowright"){e.preventDefault();move(0,1);}});
+el("reset").onclick=init;
+// --- 13 SCHRITTE / 4 AXIOME ---
+var SCHRITTE=[{emoji:"⚡",label:"BLI.TZ",desc:"sehen"},{emoji:"🌩",label:"DON.NER",desc:"hören"},{emoji:"🌬",label:"WIND",desc:"fühlen"},{emoji:"👁",label:"ODIN",desc:"wissen"},{emoji:"🌀",label:"AUFWIND",desc:"tragen"},{emoji:"🏗",label:"BAU.EN",desc:"bauen"},{emoji:"📄",label:"SRC SCHLAGEN",desc:"formen"},{emoji:"🌱",label:"ANPFLANZEN",desc:"pflanzen"},{emoji:"⏳",label:"ABWARTEN",desc:"warten"},{emoji:"⚙",label:"SET UP / LEITEN",desc:"ordnen"},{emoji:"▶",label:"EXE",desc:"laufen"},{emoji:"🧙",label:"HEXEN",desc:"brechen"},{emoji:"⚗",label:"ALCHEMISIEREN",desc:"wandeln"}];
+var PHASEN=[{name:"AXIOM 1",steps:[0,1,2],zeit:"0-1s"},{name:"AXIOM 2",steps:[3,4,5],zeit:"1-2s"},{name:"AXIOM 3",steps:[6,7,8],zeit:"2-3s"},{name:"AXIOM 4",steps:[9,10,11,12],zeit:"3-4s"}];
+var halt={status:"OFFEN"},epochTick=0,epochStep=0,epoch=0,ktimer=null,wings=0;
+function renderPhasen(){var h="";PHASEN.forEach(function(p,pi){h+='<div class="axiom'+(epochTick===pi?" an":"")+'">'+p.name+' · '+p.zeit+'<br>Schritte '+(p.steps[0]+1)+'–'+(p.steps[p.steps.length-1]+1)+'</div>';});el("phasen").innerHTML=h;}
+function renderKette(){var h="";SCHRITTE.forEach(function(s,si){h+='<div class="schritt'+(si===epochStep?" an":"")+'">'+s.emoji+' '+(si+1)+'. '+s.label+'<br>'+s.desc+'</div>';});el("kette").innerHTML=h;renderPhasen();var s=SCHRITTE[epochStep];el("ketteOut").textContent="Epoch "+epoch+" · Schritt "+(epochStep+1)+" / 13 · "+PHASEN[epochTick].name+" ("+PHASEN[epochTick].zeit+")\nJetzt: "+s.emoji+" "+s.label+" — "+s.desc+"\nHALT: "+halt.status+" · Wings: "+wings+" / 50 · ZEUGE: "+zeuge.length+"\n13 Schritte in 4s = ~308ms pro Schritt.";el("ep").textContent=epoch;}
+function einSchritt(){if(halt.status==="ZIEL")return;epochStep++;if(epochStep>=SCHRITTE.length){epochStep=0;epoch++;}epochTick=Math.min(3,Math.floor(epochStep/4));renderKette();}
+el("btnStart").addEventListener("click",function(){halt.status="OFFEN";if(ktimer)clearInterval(ktimer);ktimer=setInterval(function(){if(halt.status==="ZIEL")return;einSchritt();},308);el("ketteOut").textContent="START — 13 Schritte laufen, 308ms pro Schritt, 4s pro Epoch. HALT friert ein.";});
+el("btnSchritt").addEventListener("click",function(){einSchritt();});
+el("btnHalt").addEventListener("click",function(){halt.status="ZIEL";if(ktimer)clearInterval(ktimer);ktimer=null;el("ketteOut").textContent="HALT = ZIEL — freeze. Epoch "+epoch+", Schritt "+(epochStep+1)+".";});
+el("btnWeiter").addEventListener("click",function(){halt.status="OFFEN";el("ketteOut").textContent="HALT aufgehoben — weiter mit 1 SCHRITT oder START.";});
+el("btnResetK").addEventListener("click",function(){epoch=0;epochStep=0;epochTick=0;halt.status="OFFEN";if(ktimer)clearInterval(ktimer);ktimer=null;renderKette();});
+// --- FIGUREN ---
+var FIGUREN={bauer:{sym:"♟",label:"BAU.ER",effect:"tankt bis FUEL voll, wacht auf YA",move:"1 Schritt vor"},laeufer:{sym:"♝",label:"LÄUFER",effect:"diagonal, sieht weit",move:"diagonal"},turm:{sym:"♜",label:"TURM",effect:"gerade, HALT, hält die Linie",move:"gerade"},dame:{sym:"♛",label:"DAME",effect:"alle Richtungen, FÜHRUNG",move:"alle Richtungen"},koenig:{sym:"♚",label:"KÖNIG",effect:"Mitte 41, darf nicht fallen",move:"Mitte 41"},picasso:{sym:"🎨",label:"PICASSO",effect:"bricht Form",move:"bricht Form"},nostradamus:{sym:"🔮",label:"NOSTRADAMUS",effect:"sieht vorher",move:"sieht vorher"},alchemie:{sym:"⚗",label:"ALCHEMIE",effect:"wandelt um, ALT bleibt ZEUGE",move:"wandelt um"},wir:{sym:"🤝",label:"WIR",effect:"KOOP SEIN",move:"KOOP"}};
+(function(){var h="";Object.keys(FIGUREN).forEach(function(k){var f=FIGUREN[k];h+='<div class="fig">'+f.sym+' <b>'+f.label+'</b> — '+f.effect+' — '+f.move+'</div>';});el("figuren").innerHTML=h;})();
+// --- runLauf ---
+function runLauf(){var pc=Number(el("inPC").value),pq=Number(el("inPQ").value),px=Number(el("inPX").value);var der=Number(el("inDer").value),die=Number(el("inDie").value),das=Number(el("inDas").value);if([pc,pq,px,der,die,das].some(function(v){return !isFinite(v);})){el("laufOut").textContent="HALT — alle 6 Werte müssen Zahlen sein.";return;}var B=(der+die+das)/3;var PPC=(pc+pq+px)/3;var gut=(pc>68&&pq>68&&px>68);var letzter=3;if(wings<50)wings++;el("wg").textContent=wings+" / 50";var e="LAUF · PC="+pc+" PQ="+pq+" PX="+px+" → PPC="+PPC.toFixed(2)+" · B=("+der+"+"+die+"+"+das+")/3="+B.toFixed(2)+" · GUT="+(gut?"JA":"NEIN")+" · LETZTER="+letzter+" · Wings="+wings+" · "+new Date().toISOString();zeuge.push(e);el("laufOut").textContent=e+"\nGUT nur wenn alle 3 > 68: "+(gut?"✓ GUT":"✗ NICHT GUT")+"\nWings: "+wings+" / 50 · LETZTER: 3 (MASTER 3)\nZEUGE: "+zeuge.length+"\nLetzte:\n"+zeuge.slice(-3).join("\n");}
+el("btnLauf").addEventListener("click",runLauf);
+el("btnWings").addEventListener("click",function(){if(wings>=50){el("laufOut").textContent="HALT — wings schon 50 / 50 MAX (MASTER 3).";return;}wings++;el("wg").textContent=wings+" / 50";el("laufOut").textContent="WINGS +1 — MASTER 3 · Wings: "+wings+" / 50 · LETZTER = 3";});
+// --- MK1 / COCOON / QDF / MUSIK ---
+function mk1Arm(von,nach){return von+" —[ MK1 ARM ]—> "+nach;}
+el("btnMk1").addEventListener("click",function(){el("v12Out").textContent=mk1Arm("BOOT","COCOON")+"\n"+mk1Arm("COCOON","VE.LI");});
+el("btnCocoon").addEventListener("click",function(){el("v12Out").textContent="COCOON IN IN IN 9 → 27 → 81 · NI NI NI 81 → 27 → 9 · zeuge → coocoon · cocon · cooocooon";});
+el("btnQdf").addEventListener("click",function(){el("v12Out").textContent="Q.D.F. Start (40,41) → 1x Echo (-40,-41) → 2x Echo (40,41) = Anfang → konsistent: true · HALT = ZIEL";});
+el("btnMusik").addEventListener("click",function(){el("v12Out").textContent="27 NOTEN — jede 1×:\n1 X C Breite · 2 Y D Höhe · 3 Z E Tiefe · 4 H F. Halt · 5 B G Bogen · 6 T A Takt · 7 BYTE B 8er · 8 BIT C kleinster Schlag · 9 Q D? Frage\n10 D E Dreh · 11 F F+ Füll · 12 QUANT G×3 Menge · 13 SYN.TH A Zusammen · 14 SEN B↓ Senken · 15 SE C Sehen · 16 ZEN D Pause · 17 AURA E~ Farbe · 18 MANA F! Kraft\n19 TMP G? Probe · 20 RÄUM A× Aufräumen · 21 TMP.RÄUM B? Probe-Raum · 22 H.B C— Fläche · 23 H.T D| Seite · 24 B.T E_ Boden · 25 H.B.T. F⬢ Raum · 26 RAUM.X.Y.Z G⬢ ganzer Raum · 27 TIEFE A↓↓ Bass";});
+el("btnExport").addEventListener("click",function(){var txt=document.body.innerText;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){el("exportOut").textContent="KOPIERT.";}).catch(function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="v14-sturm-home40.txt";a.click();el("exportOut").textContent="Als Datei gespeichert.";});}else{var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="v14-sturm-home40.txt";a.click();el("exportOut").textContent="Als Datei gespeichert.";}});
+init();renderKette();
+</script></body></html>
